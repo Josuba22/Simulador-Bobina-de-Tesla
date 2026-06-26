@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador Didático: Bobina de Tesla</title>
+
+    <!-- =========================================================
+         CONEXÃO COM O CSS (Design e Interface Visual)
+    ========================================================= -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>⚡ Simulador de Bobina de Tesla</h1>
+    <p class="subtitulo">
+      Ajuste as variáveis do sistema ressonante e observe a excitação dos gases
+      por campo eletromagnético.
+    </p>
+
+    <div class="container">
+      <!-- =========================================================
+             PAINEL INTERATIVO DE CONTROLE (Entrada de Dados)
+        ========================================================= -->
+      <div class="painel-controle">
+        <div class="controle-grupo">
+          <label
+            >Tensão de Entrada (Bateria):
+            <span class="destaque-valor" id="val-tensao">9</span> V</label
+          >
+          <!-- Ajusta a voltagem que alimenta o circuito base -->
+          <input type="range" id="input-tensao" min="1" max="24" value="9" />
+        </div>
+
+        <div class="controle-grupo">
+          <label
+            >Espiras da Primária (Fio Grosso):
+            <span class="destaque-valor" id="val-primaria">3</span></label
+          >
+          <!-- Ajusta as voltas da bobina acionada pelo transistor -->
+          <input type="range" id="input-primaria" min="1" max="10" value="3" />
+        </div>
+
+        <div class="controle-grupo">
+          <label
+            >Espiras da Secundária (Fio Fino):
+            <span class="destaque-valor" id="val-secundaria">300</span></label
+          >
+          <!-- Ajusta as voltas que irão induzir a alta tensão -->
+          <input
+            type="range"
+            id="input-secundaria"
+            min="50"
+            max="1000"
+            value="300"
+            step="50"
+          />
+        </div>
+
+        <div class="controle-grupo">
+          <label
+            >Distância da Lâmpada à Bobina:
+            <span class="destaque-valor" id="val-distancia">10</span> cm</label
+          >
+          <!-- Simula o operador aproximando ou afastando a lâmpada -->
+          <input
+            type="range"
+            id="input-distancia"
+            min="1"
+            max="100"
+            value="10"
+          />
+        </div>
+
+        <p class="nota-rodape">
+          <b>Nota Técnica:</b> O algoritmo emula um transistor (2N2222A/TIP31C)
+          operando em alta velocidade, criando a variação de campo magnético
+          necessária para o acoplamento indutivo do sistema, resultando na
+          transferência de energia sem fio (WPT).
+        </p>
+      </div>
+
+      <!-- =========================================================
+             AMBIENTE VIRTUAL DE TESTES (Bancada Renderizada)
+        ========================================================= -->
+      <div class="bancada">
+        <div class="bateria"><span id="bateria-rotulo">9V</span></div>
+        <div class="bobina-primaria" id="ui-primaria"></div>
+        <div class="bobina-pvc" id="ui-secundaria"></div>
+        <!-- O brilho desta div "lampada" será controlado pelo JavaScript -->
+        <div class="lampada" id="ui-lampada"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MOSTRADORES DIGITAIS (Cálculos Matemáticos em Tempo Real)
+    ========================================================= -->
+    <div class="metricas">
+      <div class="metrica-item">
+        <div class="metrica-titulo">Tensão Induzida Virtual</div>
+        <div class="metrica-valor"><span id="out-tensao">900</span> V</div>
+      </div>
+      <div class="metrica-item">
+        <div class="metrica-titulo">Frequência de Ressonância (f0)</div>
+        <div class="metrica-valor"><span id="out-freq">250</span> kHz</div>
+      </div>
+      <div class="metrica-item">
+        <div class="metrica-titulo">Intensidade do Campo no Gás</div>
+        <div class="metrica-valor"><span id="out-campo">90</span> %</div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CONEXÃO COM O JAVASCRIPT (O Motor da Física e Interface)
+         A ordem importa: primeiro a matemática (Física), depois a tela (Main).
+    ========================================================= -->
+    <script src="physics.js"></script>
+    <script src="main.js"></script>
+  </body>
+
+</html>
